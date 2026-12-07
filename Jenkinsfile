@@ -8,17 +8,12 @@ pipeline {
                 sh '''
                     mkdir -p my-site
                     echo "<h1>Hello from Jenkins Pipeline! 🚀</h1><p>Built automatically on WSL.</p>" > my-site/index.html
-                    
-                    cat <<EOF > my-site/Dockerfile
-                    FROM nginx:alpine
-                    COPY index.html /usr/share/nginx/html/index.html
-                    EOF
-
+                    printf "FROM nginx:alpine\nCOPY index.html /usr/share/nginx/html/index.html\n" > my-site/Dockerfile
                     docker build -t my-jenkins-app ./my-site
                 '''
             }
         }
-
+        
         stage('Deploy') {
             steps {
                 echo '🚀 Running the container on port 8085...'
