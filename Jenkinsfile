@@ -29,7 +29,7 @@ pipeline {
                 echo '🧪 Testing if the website is live...'
                 sh '''
                     sleep 2
-                    curl -f http://docker.internal
+                    curl -f http://host.docker.internal:8085
                 '''
             }
         }
@@ -39,7 +39,6 @@ pipeline {
         success {
             echo '✅ Done! Open your browser and go to: http://localhost:8085'
 
-            // mimeType: 'text/html' tells email clients (like Gmail) to render the HTML tags instead of raw code
             mail to: 'marwantosolve@gmail.com',
                  mimeType: 'text/html',
                  subject: "✅ Build Succeeded: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
