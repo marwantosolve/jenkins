@@ -40,7 +40,7 @@ pipeline {
             echo '✅ Done! Open your browser and go to: http://localhost:8085'
 
             // mimeType: 'text/html' tells email clients (like Gmail) to render the HTML tags instead of raw code
-            mail to: 'YOUR_EMAIL@gmail.com',
+            mail to: 'marwantosolve@gmail.com',
                  mimeType: 'text/html',
                  subject: "✅ Build Succeeded: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: """
@@ -85,7 +85,7 @@ pipeline {
         unsuccessful {
             echo '❌ Pipeline failed or was aborted. Sending email notification...'
 
-            mail to: 'YOUR_EMAIL@gmail.com',
+            mail to: 'marwantosolve@gmail.com',
                  mimeType: 'text/html',
                  subject: "❌ Build ${currentBuild.result}: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
                  body: """
